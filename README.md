@@ -1,105 +1,72 @@
-# FastCharge for Redmi Note 13 4G (Sapphire)
+# FastCharge
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Platform](https://img.shields.io/badge/Platform-Android-green.svg)](https://www.android.com)
-[![API](https://img.shields.io/badge/API-36%2B-brightgreen.svg)](https://android-arsenal.com/api?level=36)
-[![Device](https://img.shields.io/badge/Device-Poco%20F6-orange.svg)](https://www.mi.com/poco-f6)
+Wired charging speed and live charging info for the Redmi Note 13 4G (sapphire). Written with Jetpack Compose and Material 3 (Material You), in the style of [Wave](https://github.com/ozturkmutlu65/Wave) and Rhythm.
 
-A modern Android system app for controlling charging speeds on Xiaomi Redmi Note 13 4G (Sapphire) based on Poco F6 (peridot) with Material Expressive design.
-
-## Overview
-
-FastCharge provides a user-friendly interface to control your device's charging speed through three distinct modes. Built with Material Design 3 expressive theme, it seamlessly integrates into Android Settings and Quick Settings tiles.
+- **Package:** `com.android.fastcharge`
+- **Opens from:** Settings → Battery, Settings search, or a long press on the quick settings tile
+- **Languages:** English, Turkish
 
 ## Features
 
-- 🎨 **Material Expressive Design** - Modern UI following Material Design 3 guidelines
-- ⚡ **Three Charging Modes** - Slow, Fast, and Super Fast charging
-- 🎯 **Quick Settings Tile** - Easy access from notification shade
+- **Live info**, once a second while the app is open: power (W), current, voltage, temperature, battery level, charger class, time to full, charge cycles
+- **Three modes**, also on the quick settings tile
+- Shows when the thermal service has lowered the limit further
+- Dark/light theme, dynamic colors, pure black
 
-## Integration
+## Modes
 
-### 1. Clone the Repository
+The modes write a level to `/sys/class/power_supply/battery/charge_control_limit`. The kernel looks the level up in the device tree's `thermal-mitigation` table.
+
+| Mode | Level | Battery current |
+|---|---|---|
+| Slow | 12 | up to 1 A |
+| Fast | 9 | up to 2.5 A |
+| Super Fast | 0 | no cap |
+
+The saved mode is applied again after a restart, when the charger is plugged in and when the screen turns on, but only if the kernel allows more current than the mode does. A stricter level set by the thermal service is left alone.
+
+## In the ROM
 
 ```bash
-git clone https://github.com/ozturkmutlu65/packages_apps_FastCharge -b 16-qpr2 packages/apps/FastCharge
+git clone https://github.com/ozturkmutlu65/packages_apps_FastCharge -b cnb packages/apps/FastCharge
 ```
 
-### 2. Add to Device Makefile
-
-Add the following line to your device's `device.mk`:
-
 ```makefile
-# FastCharge
+# device.mk
 $(call inherit-product, packages/apps/FastCharge/fastcharge.mk)
 ```
 
-### 3. Build ROM
+`app/Android.bp` builds the app from source with the platform key. It also adds `android:sharedUserId="android.uid.system"` to the manifest, which is how the app may write the node. All libraries come from AOSP.
 
-```bash
-# Build the entire ROM
-m bacon
+To build only the app: `mka FastCharge`
+
+## KernelSU module
+
+Installs the app without building the ROM. The APK isn't signed with the platform key, so the module loads SELinux rules (`ksu/sepolicy.rule`) and opens the node to the app after boot (`ksu/service.sh`).
+
+```sh
+# Termux; the same keystore as Wave and Rhythm
+pkg install zip
+cp ~/Wave/keystore.properties ~/Wave/*.jks ~/Wave/local.properties ~/packages_apps_FastCharge/
+cd ~/packages_apps_FastCharge && ./gradlew assembleRelease && ./ksu/build.sh
 ```
 
-## Screenshots
+Install `FastCharge-KernelSU.zip` in the KernelSU manager and restart. GitHub Actions builds the same files; add the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` secrets, or every build is signed with a different debug key.
 
-<p align="center">
-  <img src="readme_resources/screenshot_1.png" width="250" />
-  <img src="readme_resources/screenshot_2.png" width="250" />
-  <img src="readme_resources/screenshot_3.png" width="250" />
-  <img src="readme_resources/screenshot_4.png" width="250" />
-</p>
+The app is persistent, so Android refuses to update it as a plain APK. Update the module instead.
 
-## Charging Modes
+## Troubleshooting
 
-| Mode | sport_mode | smart_chg |
-|------|------------|-----------|
-| **0 - Slow** | 0 | 0 |
-| **1 - Fast** | 0 | 8 |
-| **2 - Super Fast** | 1 | 8 |
-
-## Kernel Patches Required
-
-The following kernel commits are required for FastCharge to function:
-
-1. **Initial FastCharge Implementation**
-   - Adds basic fastcharge_enable node
-
-2. **Multi-Mode Support**
-   - Implements 3-mode charging system
-
-3. **Mode Detection Fix**
-   - Fixes mode 1 detection for Xiaomi hardware quirk
-
-## Usage
-
-### Settings App
-1. Open **Settings** → **Battery**
-2. Tap **Fast Charge**
-3. Select your preferred charging mode
-4. The illustration updates to reflect your choice
-
-### Quick Settings Tile
-1. Pull down notification shade
-2. Edit tiles and add **Fast Charge**
-3. Tap the tile to cycle through modes:
-   - Slow → Fast → Super Fast → Slow
-
+```sh
+logcat -s FastCharge
+logcat | grep avc | grep battery_supply
+su -c 'ls -lZ /sys/class/power_supply/battery/charge_control_limit'
+```
 
 ## Credits
 
-- **Developer**: kenway214
-- **Developer**: ozturkmutlu65
-- **Device**: Xiaomi Poco F6 (peridot)
-- **Adapted to Device**: Xiaomi Redmi Note 13 (sapphire)
-- **Original Concept**: [YAAP FastCharge](https://github.com/yaap/packages_apps_FastCharge)
-- **Inspiration**: Xiaomi TurboCharging implementation
-- **Design**: Material Design 3 Expressive theme
+- kenway214: FastCharge for Poco F6 (peridot)
+- ozturkmutlu65: sapphire port, version 3
+- [YAAP FastCharge](https://github.com/yaap/packages_apps_FastCharge): original concept
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
-
----
-
-**Made with ⚡ for Poco F6 (peridot)**
+Apache License 2.0

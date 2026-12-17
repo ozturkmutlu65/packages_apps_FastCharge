@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fast_charge_summary">Şarj hızı ve canlı şarj bilgisi</string>
+    <string name="search_keywords">hızlı şarj, şarj hızı, watt, pil akımı</string>
+    <string name="back">Geri</string>
+    <string name="settings">Ayarlar</string>
+    <string name="cancel">İptal</string>
+
+    <!-- Modes -->
+    <string name="charging_mode_slow">Yavaş</string>
+    <string name="charging_mode_slow_summary">En çok 1 A, pili en az ısıtır</string>
+    <string name="charging_mode_fast">Hızlı</string>
+    <string name="charging_mode_fast_summary">En çok 2,5 A, dengeli</string>
+    <string name="charging_mode_super_fast">Süper Hızlı</string>
+    <string name="charging_mode_super_fast_summary">Sınır yok, adaptör ne verirse</string>
+    <string name="mode_failed">Kernel bu modu kabul etmedi</string>
+    <string name="not_supported">Şarj sınırına erişilemiyor: kernel desteklemiyor ya da uygulama sistemin parçası olarak kurulmamış. Canlı bilgiler yine de çalışır.</string>
+    <string name="tile_unsupported">Desteklenmiyor</string>
+
+    <!-- Gauge -->
+    <string name="status_full">Pil dolu</string>
+    <string name="status_charging">Şarj oluyor</string>
+    <string name="status_charging_remaining">Şarj oluyor · dolmasına %s</string>
+    <string name="status_plugged">Takılı, şarj olmuyor</string>
+    <string name="status_unplugged">Şarj aleti takılı değil</string>
+    <string name="battery_level">Pil %%%d</string>
+    <string name="battery_usage">%.1f W harcıyor</string>
+    <string name="duration_minutes">%d dk</string>
+    <string name="duration_hours">%1$d sa %2$d dk</string>
+
+    <!-- Thermal service -->
+    <string name="thermal_limit">Sistem sınırı %.1f A’e düşürdü; nedeni genelde telefonun ısınmasıdır.</string>
+    <string name="thermal_stopped">Sistem şarjı duraklattı; nedeni genelde telefonun fazla ısınmasıdır.</string>
+    <string name="thermal_unknown">Sistem şarj hızını düşürdü; nedeni genelde telefonun ısınmasıdır.</string>
+
+    <!-- Details -->
+    <string name="detail_current">Akım</string>
+    <string name="detail_voltage">Voltaj</string>
+    <string name="detail_temperature">Sıcaklık</string>
+    <string name="detail_charger">Adaptör</string>
+    <string name="detail_remaining">Kalan süre</string>
+    <string name="detail_cycles">Şarj döngüsü</string>
+    <string name="charger_none">Takılı değil</string>
+    <string name="charger_standard">Standart</string>
+    <string name="charger_fast">Hızlı</string>
+    <string name="charger_flash">Flash</string>
+    <string name="charger_turbo">Turbo</string>
+    <string name="value_percent">%%%d</string>
+
+    <!-- Settings -->
+    <string name="settings_look">Görünüm</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_light">Açık</string>
+    <string name="settings_dynamic_color">Dinamik renkler</string>
+    <string name="settings_dynamic_color_summary">Renkleri duvar kağıdından al</string>
+    <string name="settings_pure_black">Saf siyah</string>
+    <string name="settings_pure_black_summary">Koyu temada arka plan tamamen siyah</string>
+    <string name="settings_version">Sürüm %s</string>
+</resources>

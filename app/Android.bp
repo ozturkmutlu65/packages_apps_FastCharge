@@ -1,0 +1,65 @@
+//
+// Copyright (C) 2025 kenway214
+// SPDX-License-Identifier: Apache-2.0
+//
+// FastCharge, built from source in the ROM (packages/apps/FastCharge).
+//
+
+// In the ROM the app shares the system UID, so that it can write the charger node. The
+// Gradle APK (KernelSU module) isn't signed with the platform key and can't, so the
+// attribute is added only here.
+genrule {
+    name: "FastCharge_manifest",
+    srcs: ["src/main/AndroidManifest.xml"],
+    out: ["AndroidManifest.xml"],
+    cmd: "sed 's/package=\"com.android.fastcharge\"/& android:sharedUserId=\"android.uid.system\"/' $(in) > $(out)",
+}
+
+android_app {
+    name: "FastCharge",
+
+    srcs: ["src/main/java/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    manifest: ":FastCharge_manifest",
+
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+
+    aaptflags: [
+        "--version-name",
+        "3.0",
+        "--version-code",
+        "3",
+    ],
+
+    static_libs: [
+        "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.material3_material3",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.runtime_runtime-saveable",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-geometry",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-text",
+        "androidx.compose.ui_ui-unit",
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-runtime",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "kotlin-stdlib",
+        "kotlinx-coroutines-android",
+    ],
+
+    optimize: {
+        optimize: true,
+        proguard_flags_files: ["proguard-rules.pro"],
+        shrink_resources: true,
+    },
+}

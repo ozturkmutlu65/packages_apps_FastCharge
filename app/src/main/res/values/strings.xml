@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fast_charge_title" translatable="false">FastCharge</string>
+    <string name="fast_charge_summary">Charging speed and live charging info</string>
+    <string name="search_keywords">fast charge, charging speed, watt, battery current</string>
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Modes -->
+    <string name="charging_mode_slow">Slow</string>
+    <string name="charging_mode_slow_summary">Up to 1 A, coolest for the battery</string>
+    <string name="charging_mode_fast">Fast</string>
+    <string name="charging_mode_fast_summary">Up to 2.5 A, balanced</string>
+    <string name="charging_mode_super_fast">Super Fast</string>
+    <string name="charging_mode_super_fast_summary">No limit, as fast as the charger goes</string>
+    <string name="mode_failed">The kernel didn’t accept the mode</string>
+    <string name="not_supported">The charge limit can’t be reached: this kernel doesn’t have it, or the app isn’t installed as part of the system. Live info still works.</string>
+    <string name="tile_unsupported">Not supported</string>
+
+    <!-- Gauge -->
+    <string name="status_full">Battery full</string>
+    <string name="status_charging">Charging</string>
+    <string name="status_charging_remaining">Charging · full in %s</string>
+    <string name="status_plugged">Plugged in, not charging</string>
+    <string name="status_unplugged">Charger not connected</string>
+    <string name="battery_level">Battery %d%%</string>
+    <string name="battery_usage">Using %.1f W</string>
+    <string name="duration_minutes">%d min</string>
+    <string name="duration_hours">%1$d h %2$d min</string>
+
+    <!-- Thermal service -->
+    <string name="thermal_limit">The system has lowered the limit to %.1f A, usually because the phone is warm.</string>
+    <string name="thermal_stopped">The system has paused charging, usually because the phone is too warm.</string>
+    <string name="thermal_unknown">The system has lowered the charging speed, usually because the phone is warm.</string>
+
+    <!-- Details -->
+    <string name="detail_current">Current</string>
+    <string name="detail_voltage">Voltage</string>
+    <string name="detail_temperature">Temperature</string>
+    <string name="detail_charger">Charger</string>
+    <string name="detail_remaining">Time left</string>
+    <string name="detail_cycles">Charge cycles</string>
+    <string name="unknown">–</string>
+    <string name="charger_none">Not connected</string>
+    <string name="charger_standard">Standard</string>
+    <string name="charger_fast">Fast</string>
+    <string name="charger_flash">Flash</string>
+    <string name="charger_turbo">Turbo</string>
+    <string name="value_watts">%.1f W</string>
+    <string name="value_percent">%d%%</string>
+    <string name="value_milliamps">%d mA</string>
+    <string name="value_volts">%.2f V</string>
+    <string name="value_celsius">%.1f °C</string>
+
+    <!-- Settings -->
+    <string name="settings_look">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="settings_dynamic_color">Dynamic colors</string>
+    <string name="settings_dynamic_color_summary">Take the colors from the wallpaper</string>
+    <string name="settings_pure_black">Pure black</string>
+    <string name="settings_pure_black_summary">Black background in the dark theme</string>
+    <string name="settings_version">Version %s</string>
+</resources>

@@ -1,0 +1,6 @@
+# The APK isn't signed with the platform key, so it runs as a privileged app and not as
+# system_app. The domain is priv_app_36 on newer ROMs and priv_app on older ones.
+allow priv_app_36 vendor_sysfs_battery_supply dir { search getattr open read }
+allow priv_app_36 vendor_sysfs_battery_supply file { getattr open read write }
+allow priv_app vendor_sysfs_battery_supply dir { search getattr open read }
+allow priv_app vendor_sysfs_battery_supply file { getattr open read write }
