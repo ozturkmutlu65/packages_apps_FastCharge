@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Platform](https://img.shields.io/badge/Platform-Android-green.svg)](https://www.android.com)
 [![API](https://img.shields.io/badge/API-36%2B-brightgreen.svg)](https://android-arsenal.com/api?level=36)
-[![Device](https://img.shields.io/badge/Device-Poco%20F6-orange.svg)](https://www.mi.com/poco-f6)
+[![Device](https://img.shields.io/badge/Redmi%20Note%2013)](https://www.mi.com/tr/product/redmi-note-13/)
 
 A modern Android system app for controlling charging speeds on Xiaomi Redmi Note 13 4G (Sapphire) based on Poco F6 (peridot) with Material Expressive design.
 
