@@ -1,4 +1,8 @@
-# The APK isn't signed with the platform key, so it runs in priv_app and not in system_app.
-# Every type here must exist on the device: one unknown type makes the whole file fail.
-allow priv_app vendor_sysfs_battery_supply dir { search getattr open read }
-allow priv_app vendor_sysfs_battery_supply file { getattr open read write }
+# The APK isn't signed with the platform key, so it runs as a privileged app (priv_app_36 on
+# Android 16) and not as system_app.
+allow priv_app_36 vendor_sysfs_battery_supply dir { search getattr open read }
+allow priv_app_36 vendor_sysfs_battery_supply file { getattr open read write }
+
+# The app runs with MLS categories (s0:c512,c768), the node has none (s0). An allow rule
+# alone isn't enough to write to it: the MLS constraint also wants a trusted object.
+typeattribute vendor_sysfs_battery_supply mlstrustedobject

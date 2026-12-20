@@ -1,6 +1,6 @@
 id=fastcharge
 name=FastCharge
-version=3.0.2
-versionCode=5
+version=3.0.3
+versionCode=6
 author=Mutlu
 description=FastCharge şarj modu ve canlı şarj bilgisi: sistem uygulaması olarak kurulum, düğüm izni ve SELinux kuralları
