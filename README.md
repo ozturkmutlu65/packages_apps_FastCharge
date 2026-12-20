@@ -51,7 +51,7 @@ cp ~/Wave/keystore.properties ~/Wave/*.jks ~/Wave/local.properties ~/packages_ap
 cd ~/packages_apps_FastCharge && ./gradlew assembleRelease && ./ksu/build.sh
 ```
 
-Install `FastCharge-KernelSU.zip` in the KernelSU manager and restart. GitHub Actions builds the same files; add the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` secrets, or every build is signed with a different debug key.
+Install `FastCharge-KernelSU.zip` in the KernelSU manager and restart. On install the module clears Android's package cache; without that Android keeps showing the ROM's FastCharge, whose file has the same path and date. GitHub Actions builds the same files; add the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` secrets, or every build is signed with a different debug key.
 
 The app is persistent, so Android refuses to update it as a plain APK. Update the module instead.
 
