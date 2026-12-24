@@ -353,7 +353,7 @@ private class Detail(val icon: ImageVector, @param:StringRes val title: Int, val
 @Composable
 private fun Details(reading: Reading?) {
     val unknown = stringResource(R.string.unknown)
-    val details = listOf(
+    val details = listOfNotNull(
         Detail(
             Icons.Default.Speed, R.string.detail_current,
             reading?.currentMa?.let { stringResource(R.string.value_milliamps, it) } ?: unknown,
@@ -378,10 +378,10 @@ private fun Details(reading: Reading?) {
             Icons.Default.Schedule, R.string.detail_remaining,
             reading?.remainingMs?.let { duration(it) } ?: unknown,
         ),
-        Detail(
-            Icons.Default.Autorenew, R.string.detail_cycles,
-            reading?.cycles?.toString() ?: unknown,
-        ),
+        // Left out on kernels that don't count them
+        reading?.cycles?.let {
+            Detail(Icons.Default.Autorenew, R.string.detail_cycles, it.toString())
+        },
     )
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         details.chunked(2).forEach { row ->

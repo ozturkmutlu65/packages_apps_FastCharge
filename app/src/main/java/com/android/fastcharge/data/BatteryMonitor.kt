@@ -78,7 +78,11 @@ class BatteryMonitor(
                 ?: intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0)).takeIf { it > 0 },
             temperature = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
                 .takeIf { it != Int.MIN_VALUE }?.div(10f),
-            cycles = intent.getIntExtra(EXTRA_CYCLE_COUNT, 0).takeIf { it > 0 },
+            // Android 13 doesn't have it in the broadcast: ask the kernel
+            cycles = intent.getIntExtra(EXTRA_CYCLE_COUNT, 0).takeIf { it > 0 }
+                ?: CYCLE_NODES.firstNotNullOfOrNull { node ->
+                    Charger.readInt(node)?.takeIf { it > 0 }
+                },
             remainingMs = if (!plugged) null
             else runCatching { manager.computeChargeTimeRemaining() }.getOrNull()
                 ?.takeIf { it > 0 },
@@ -116,6 +120,10 @@ class BatteryMonitor(
         const val SIGN_SAMPLES = 4
         const val VOLTAGE_NODE = "/sys/class/power_supply/battery/voltage_now"
         const val CHARGER_CLASS_NODE = "/sys/class/qcom-battery/quick_charge_type"
+        val CYCLE_NODES = listOf(
+            "/sys/class/power_supply/battery/cycle_count",
+            "/sys/class/power_supply/bms/cycle_count",
+        )
 
         // BatteryManager.EXTRA_CYCLE_COUNT, public since API 34
         const val EXTRA_CYCLE_COUNT = "android.os.extra.CYCLE_COUNT"

@@ -25,8 +25,8 @@ android {
         minSdk = 30
         targetSdk = 36
         // Keep in step with aaptflags in Android.bp
-        versionCode = 3
-        versionName = "3.0"
+        versionCode = 4
+        versionName = "3.1"
     }
 
     signingConfigs {
