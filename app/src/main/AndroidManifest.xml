@@ -3,10 +3,12 @@
      SPDX-FileCopyrightText: 2025 kenway214
      SPDX-License-Identifier: Apache-2.0
 
-     The ROM build adds android:sharedUserId, see app/Android.bp.
+     lineage-20: the Android 13 ROM takes this APK as a prebuilt and signs it with the
+     platform key. The shared system UID lets it write the charger node.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.fastcharge">
+    package="com.android.fastcharge"
+    android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

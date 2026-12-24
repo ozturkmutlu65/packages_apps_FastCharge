@@ -2,7 +2,7 @@ name: APK
 
 on:
   push:
-    branches: [cnb, fastcharge-3]
+    branches: [lineage-20]
   workflow_dispatch:
 
 permissions:
@@ -44,22 +44,20 @@ jobs:
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release*.apk dist/FastCharge.apk
-          ./ksu/build.sh
-          mv FastCharge-KernelSU.zip dist/
       - uses: actions/upload-artifact@v4
         with:
           name: FastCharge
           path: dist/*
 
       - name: Sürüm etiketi
-        if: github.ref_name == 'cnb'
+        if: github.ref_name == 'lineage-20'
         id: ver
         run: |
           v=$(grep -m1 'versionName = ' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
-          echo "tag=v$v-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "tag=v$v-android13-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
 
       - name: Sürüm yayınla
-        if: github.ref_name == 'cnb'
+        if: github.ref_name == 'lineage-20'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
@@ -67,3 +65,4 @@ jobs:
           target_commitish: ${{ github.sha }}
           body: ${{ github.event.head_commit.message || 'Elle başlatılan derleme' }}
           files: dist/*
+          make_latest: false

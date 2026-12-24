@@ -6,6 +6,9 @@ Wired charging speed and live charging info for the Redmi Note 13 4G (sapphire).
 - **Opens from:** Settings → Battery, Settings search, or a long press on the quick settings tile
 - **Languages:** English, Turkish
 
+> **Branch `lineage-20`:** APK for the Android 13 ROM (device tree `apps/FastCharge`). It shares the
+> system UID, so it only installs in a ROM that signs it with its platform key.
+
 ## Features
 
 - **Live info**, once a second while the app is open: power (W), current, voltage, temperature, battery level, charger class, time to full, charge cycles
